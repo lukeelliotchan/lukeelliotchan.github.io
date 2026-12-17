@@ -4,264 +4,59 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luke Elliot Chan</title>
-  <meta name="description" content="Luke Elliot Chan: honours economics student at the UBC Vancouver School of Economics, working on development economics and political economy.">
-  <meta property="og:title" content="Luke Elliot Chan">
-  <meta property="og:description" content="Honours economics student at the UBC Vancouver School of Economics.">
-  <meta property="og:image" content="https://lukeelliotchan.github.io/images/headshot.jpg">
+  <meta name="description" content="Luke Elliot Chan, honours economics student at the UBC Vancouver School of Economics.">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon-180x180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #fbfbf8;
-      --surface: #ffffff;
-      --text: #1d211e;
-      --muted: #5c645e;
-      --line: #e3e6e1;
-      --accent: #3d6b4f;
-      --accent-soft: #e8f0ea;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141715;
-        --surface: #1c201d;
-        --text: #e6e9e6;
-        --muted: #9aa39c;
-        --line: #2c322e;
-        --accent: #8fc2a0;
-        --accent-soft: #223028;
-      }
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 17px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: #fff;
+      color: #666;
+      font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
     }
-    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    a:hover { text-decoration-thickness: 2px; }
-
-    .wrap { max-width: 980px; margin: 0 auto; padding: 72px 28px 48px; }
-
-    /* ---------- Bio ---------- */
-    .bio {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 56px;
-      align-items: start;
-    }
-    .bio img {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-    .meta { margin-top: 22px; font-size: 15px; color: var(--muted); line-height: 1.5; }
-    .meta p { margin: 0 0 4px; }
-    .links { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .links a {
-      display: inline-block;
-      font-size: 14px;
-      padding: 5px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
-    }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-
-    h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 650; }
-    .tagline { color: var(--muted); margin: 0 0 26px; font-size: 18px; }
-    .bio-text p { margin: 0 0 16px; }
-
-    /* ---------- Projects ---------- */
-    .projects { margin-top: 80px; }
-    .projects-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-    h2 { font-size: 24px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
-    .projects-head p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-    .arrows { display: flex; gap: 8px; flex-shrink: 0; }
-    .arrows button {
-      width: 38px; height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .arrows button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-    .arrows button:disabled { opacity: 0.35; cursor: default; }
-
-    .track {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding: 4px 2px 18px;
-      scrollbar-width: thin;
-      scrollbar-color: var(--line) transparent;
-    }
-    .card {
-      flex: 0 0 300px;
-      scroll-snap-align: start;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px 22px 20px;
-      display: flex;
-      flex-direction: column;
-    }
-    .status {
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .card h3 { font-size: 19px; line-height: 1.3; margin: 0 0 8px; font-weight: 650; }
-    .card p { margin: 0 0 14px; font-size: 15px; color: var(--muted); line-height: 1.55; }
-    .card .with { font-size: 14px; color: var(--text); margin-top: auto; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-    .tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
-
-    footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
-
-    @media (max-width: 760px) {
-      .wrap { padding-top: 44px; }
-      .bio { grid-template-columns: 1fr; gap: 28px; }
-      .bio img { width: 160px; height: 160px; }
-      h1 { font-size: 36px; }
-      .card { flex-basis: 82%; }
-      .arrows { display: none; }
-    }
+    .wrapper { max-width: 600px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { color: #222; font-size: 28px; font-weight: 400; letter-spacing: 0.02em; margin: 0 0 20px; }
+    h1 b { font-weight: 700; }
+    h2 { color: #393939; font-size: 21px; margin: 36px 0 10px; }
+    img { width: 100%; height: auto; display: block; }
+    a { color: #267cb9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    p { margin: 0 0 14px; }
+    .contact { margin-top: 12px; }
   </style>
 </head>
 <body>
-  <main class="wrap">
+<div class="wrapper">
 
-    <!-- ================= BIO ================= -->
-    <section class="bio">
-      <aside>
-        <img src="images/headshot.jpg" alt="Luke Elliot Chan" width="240" height="240">
-        <div class="meta">
-          <p>Vancouver School of Economics, UBC</p>
-          <p>Philippines / Canada</p>
-        </div>
-        <ul class="links">
-          <li><a href="mailto:lukeelliotcchan@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/lukeelliotchan">LinkedIn</a></li>
-          <li><a href="https://substack.com/@lukechan1">Substack</a></li>
-          <li><a href="https://github.com/lukeelliotchan">GitHub</a></li>
-          <li><a href="https://www.instagram.com/lukeelliotcchan">Instagram</a></li>
-        </ul>
-      </aside>
+  <h1>LUKE ELLIOT <b>CHAN</b></h1>
+  <img src="images/headshot.jpg" alt="Luke Elliot Chan" width="800" height="800">
+  <p class="contact">
+    lukeelliotcchan@gmail.com &bull;
+    <a href="https://www.linkedin.com/in/lukeelliotchan">LinkedIn</a> &bull;
+    <a href="https://substack.com/@lukechan1">Substack</a> &bull;
+    <a href="https://github.com/lukeelliotchan">GitHub</a>
+  </p>
 
-      <div>
-        <h1>Luke Elliot Chan</h1>
-        <p class="tagline">Honours economics student, UBC Vancouver School of Economics</p>
-        <div class="bio-text">
-          <p>I am currently a 4th year honours economics student at the UBC Vancouver School of Economics. At UBC, I work as a research assistant for <a href="https://miguelortizp.github.io/">Dr. Miguel Ortiz</a> on a randomized controlled trial project in Nigeria. I have also worked with <a href="https://jcpunongbayan.com/">Dr. JC Punongbayan</a> from UP on various research projects ranging from higher education to government corruption. Most recently, I co-authored a book chapter on government trust and fiscal responsibility with <a href="https://cem.uplb.edu.ph/personnel/arapoc-jefferson-a/">Dr. Jeff Arapoc</a> and <a href="https://cem.uplb.edu.ph/personnel/nguyen-ma-nova/">Dr. Nova Nguyen</a> from UP Los Baños. I also got the privilege to work at the Department of Economy, Planning, and Development of the Philippines under <a href="https://www.oecd-events.org/e/cop28/speaker/6d2f1065-c587-ee11-8923-6045bd8eadf6/roderick-m-planta">ASec. Erick Planta</a> and <a href="https://econ.upd.edu.ph/joseph-j-capuno-phd/">USec. Joseph Capuno</a>.</p>
-          <p>My research interests revolve around development economics, international trade, industrial organization, political economy, and economic history. In my free time, I love to read, listen to music, practice Brazilian Jiu-Jitsu, and <a href="https://substack.com/@lukechan1">write</a>.</p>
-        </div>
-      </div>
-    </section>
+  <h2>about me</h2>
+  <p>I am a 4th year honours economics student at the <a href="https://economics.ubc.ca/">Vancouver School of Economics</a> at the University of British Columbia.</p>
+  <p>At UBC, I work as a research assistant for <a href="https://miguelortizp.github.io/">Dr. Miguel Ortiz</a>. I have also worked with <a href="https://jcpunongbayan.com/">Dr. JC Punongbayan</a> (UP) and at the Department of Economy, Planning, and Development of the Philippines under <a href="https://www.oecd-events.org/e/cop28/speaker/6d2f1065-c587-ee11-8923-6045bd8eadf6/roderick-m-planta">ASec. Erick Planta</a> and <a href="https://econ.upd.edu.ph/joseph-j-capuno-phd/">USec. Joseph Capuno</a>.</p>
+  <p>My research interests are in development economics, international trade, industrial organization, political economy, and economic history. In my free time, I love to read, listen to music, practice Brazilian Jiu-Jitsu, and <a href="https://substack.com/@lukechan1">write</a>.</p>
 
-    <!-- ================= PROJECTS =================
-         To add a project: copy one <article class="card"> ... </article> block
-         inside .track and edit it. Cards appear left to right in file order. -->
-    <section class="projects" aria-labelledby="projects-title">
-      <div class="projects-head">
-        <div>
-          <h2 id="projects-title">What I'm working on</h2>
-          <p>Current and recent projects</p>
-        </div>
-        <div class="arrows">
-          <button type="button" id="prev" aria-label="Previous projects">&larr;</button>
-          <button type="button" id="next" aria-label="Next projects">&rarr;</button>
-        </div>
-      </div>
+  <!-- To add a project, copy a <p>...</p> block below and edit it. -->
+  <h2>work in progress</h2>
+  <p>Randomized controlled trial in Nigeria<br>
+  <em>Research assistant to <a href="https://miguelortizp.github.io/">Miguel Ortiz</a></em></p>
 
-      <div class="track" id="track" tabindex="0">
+  <p>Government trust and fiscal responsibility (book chapter)<br>
+  <em>with <a href="https://cem.uplb.edu.ph/personnel/arapoc-jefferson-a/">Jeff Arapoc</a> and <a href="https://cem.uplb.edu.ph/personnel/nguyen-ma-nova/">Nova Nguyen</a></em></p>
 
-        <article class="card">
-          <span class="status">Ongoing</span>
-          <h3>Randomized controlled trial in Nigeria</h3>
-          <p>Research assistance on a field experiment in Nigeria.</p>
-          <div class="with">With <a href="https://miguelortizp.github.io/">Dr. Miguel Ortiz</a>, UBC</div>
-          <div class="tags"><span>Development</span><span>RCT</span></div>
-        </article>
+  <p>Higher education and government corruption in the Philippines<br>
+  <em>with <a href="https://jcpunongbayan.com/">JC Punongbayan</a></em></p>
 
-        <article class="card">
-          <span class="status">Book chapter</span>
-          <h3>Government trust and fiscal responsibility</h3>
-          <p>Co-authored chapter on how trust in government relates to fiscal responsibility.</p>
-          <div class="with">With <a href="https://cem.uplb.edu.ph/personnel/arapoc-jefferson-a/">Dr. Jeff Arapoc</a> and <a href="https://cem.uplb.edu.ph/personnel/nguyen-ma-nova/">Dr. Nova Nguyen</a>, UP Los Baños</div>
-          <div class="tags"><span>Political economy</span><span>Public finance</span></div>
-        </article>
-
-        <article class="card">
-          <span class="status">Research</span>
-          <h3>Higher education and government corruption</h3>
-          <p>Research projects on higher education and corruption in the Philippines.</p>
-          <div class="with">With <a href="https://jcpunongbayan.com/">Dr. JC Punongbayan</a>, UP</div>
-          <div class="tags"><span>Education</span><span>Political economy</span></div>
-        </article>
-
-        <article class="card">
-          <span class="status">Ongoing</span>
-          <h3>Writing</h3>
-          <p>Essays on economics, policy, and whatever I'm reading.</p>
-          <div class="with"><a href="https://substack.com/@lukechan1">Read on Substack &rarr;</a></div>
-          <div class="tags"><span>Essays</span></div>
-        </article>
-
-      </div>
-    </section>
-
-    <footer>&copy; <span id="year">2026</span> Luke Elliot Chan</footer>
-  </main>
-
-  <script>
-    (function () {
-      var track = document.getElementById('track');
-      var prev = document.getElementById('prev');
-      var next = document.getElementById('next');
-      function step() {
-        var card = track.querySelector('.card');
-        return card ? card.getBoundingClientRect().width + 18 : 300;
-      }
-      function update() {
-        prev.disabled = track.scrollLeft <= 8;
-        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
-      }
-      prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
-      next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
-      track.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-      document.getElementById('year').textContent = new Date().getFullYear();
-    })();
-  </script>
+</div>
 </body>
 </html>
