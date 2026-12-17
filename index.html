@@ -22,7 +22,8 @@
     h1 { color: #222; font-size: 28px; font-weight: 400; letter-spacing: 0.02em; margin: 0 0 20px; }
     h1 b { font-weight: 700; }
     h2 { color: #393939; font-size: 21px; margin: 36px 0 10px; }
-    img { width: 100%; height: auto; display: block; }
+    /* Photo scales with the screen: 40% of the window width, never below 140px or above 240px. */
+    img { width: clamp(140px, 40vw, 240px); height: auto; display: block; }
     a { color: #267cb9; text-decoration: none; }
     a:hover { text-decoration: underline; }
     p { margin: 0 0 14px; }
