@@ -53,13 +53,14 @@
   <p>My research interests are in development economics, environmental economics, industrial organization, political economy, and international trade. In my free time, I love to read, listen to music, practice Brazilian Jiu-Jitsu, and <a href="https://substack.com/@lukechan1">write</a>.</p>
   
   <div class="tabs" role="tablist">
+    <a href="#research" id="tab-research" role="tab" aria-controls="research">Research</a>
     <a href="#projects" id="tab-projects" role="tab" aria-controls="projects">Projects</a>
     <a href="#reading" id="tab-reading" role="tab" aria-controls="reading">Reading</a>
   </div>
 
-  <!-- ===== PROJECTS TAB ===== -->
-  <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
-  <!-- To add a project, copy a <p>...</p> block below and edit it. -->
+  <!-- ===== RESEARCH TAB ===== -->
+  <div class="panel" id="research" role="tabpanel" aria-labelledby="tab-research">
+  <!-- To add a paper, copy a <p>...</p> block below and edit it. -->
   <h2>Work in Progress</h2>
   <p> 
     <b>Lines in the Sand: Special Economic Zones and Labour Inequality in the Philippines</b><br>
@@ -72,6 +73,11 @@
     <em>Book Chapter with Prof. Jeff Arapoc and Prof. Nova Nguyen</em>
   </p>
 
+  </div>
+
+  <!-- ===== PROJECTS TAB ===== -->
+  <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
+  <!-- To add a project, copy a <p>...</p> block below and edit it. -->
   <h2>Past Projects</h2>
    <p> 
     <b>Steering Through the Storm: Canadian macroeconomic policy amidst global shocks</b><br>
@@ -93,7 +99,7 @@
 
 </div>
 <script>
-  // Shows one tab at a time. Links to /#reading open that tab directly.
+  // Shows one tab at a time (Research first). Links to /#projects or /#reading open that tab directly.
   var tabs = document.querySelectorAll('.tabs a');
   function show(id) {
     tabs.forEach(function (t) {
@@ -102,7 +108,7 @@
       document.querySelector(t.hash).hidden = !on;
     });
   }
-  function fromAddress() { show(location.hash === '#reading' ? 'reading' : 'projects'); }
+  function fromAddress() { show(/^#(projects|reading)$/.test(location.hash) ? location.hash.slice(1) : 'research'); }
   tabs.forEach(function (t) {
     t.addEventListener('click', function (e) {
       e.preventDefault();
