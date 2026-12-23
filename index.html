@@ -29,6 +29,11 @@
     p b { color: #0f6d4a; }
     p { margin: 0 0 14px; }
     .contact { margin-top: 12px; }
+    /* Tabs */
+    .tabs { display: flex; gap: 24px; margin-top: 40px; border-bottom: 1px solid #ddd; }
+    .tabs a { padding: 6px 0; margin-bottom: -1px; color: #666; font-size: 17px; }
+    .tabs a[aria-selected="true"] { color: #0f6d4a; font-weight: 700; border-bottom: 2px solid #0f6d4a; }
+    .panel h2 { margin-top: 24px; }
   </style>
 </head>
 <body>
@@ -47,6 +52,13 @@
   
   <p>My research interests are in development economics, environmental economics, industrial organization, political economy, and international trade. In my free time, I love to read, listen to music, practice Brazilian Jiu-Jitsu, and <a href="https://substack.com/@lukechan1">write</a>.</p>
   
+  <div class="tabs" role="tablist">
+    <a href="#projects" id="tab-projects" role="tab" aria-controls="projects">Projects</a>
+    <a href="#reading" id="tab-reading" role="tab" aria-controls="reading">Reading</a>
+  </div>
+
+  <!-- ===== PROJECTS TAB ===== -->
+  <div class="panel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
   <!-- To add a project, copy a <p>...</p> block below and edit it. -->
   <h2>Work in Progress</h2>
   <p> 
@@ -65,7 +77,41 @@
     <b>Steering Through the Storm: Canadian macroeconomic policy amidst global shocks</b><br>
     <em>First Round Runner-ups, Bank of Canada Governor's Challenge 2026-27</em>
   </p>
-  
+  </div>
+
+  <!-- ===== READING TAB ===== -->
+  <div class="panel" id="reading" role="tabpanel" aria-labelledby="tab-reading">
+  <!-- To add a book or paper, copy this block and paste it below:
+  <p>
+    <b>Title</b><br>
+    <em>Author</em>
+  </p>
+  -->
+  <h2>Currently Reading</h2>
+  <p>Reading list coming soon.</p>
+  </div>
+
 </div>
+<script>
+  // Shows one tab at a time. Links to /#reading open that tab directly.
+  var tabs = document.querySelectorAll('.tabs a');
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.hash === '#' + id;
+      t.setAttribute('aria-selected', on);
+      document.querySelector(t.hash).hidden = !on;
+    });
+  }
+  function fromAddress() { show(location.hash === '#reading' ? 'reading' : 'projects'); }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      show(t.hash.slice(1));
+      try { history.replaceState(null, '', t.hash); } catch (err) {}
+    });
+  });
+  window.addEventListener('hashchange', fromAddress);
+  fromAddress();
+</script>
 </body>
 </html>
